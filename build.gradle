@@ -9,7 +9,7 @@ group = project.maven_group
 version = project.mod_version
 
 base {
-    archivesName = "${project.archives_name}-fabric-MC${project.minecraft_version}"
+    archivesName = "${project.archives_name}+MC${project.minecraft_version}"
 }
 
 repositories {

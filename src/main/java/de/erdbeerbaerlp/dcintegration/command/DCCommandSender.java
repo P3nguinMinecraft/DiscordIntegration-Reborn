@@ -12,7 +12,10 @@ import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
+import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
@@ -94,10 +97,8 @@ public class DCCommandSender implements CommandSource {
                 Vec2.ZERO,
                 DiscordIntegrationMod.server.findRespawnDimension(),
                 LevelBasedPermissionSet.OWNER,
-                this.name.getString(),
                 this.name,
-                DiscordIntegrationMod.server,
-                null
+                DiscordIntegrationMod.server
         );
     }
 
