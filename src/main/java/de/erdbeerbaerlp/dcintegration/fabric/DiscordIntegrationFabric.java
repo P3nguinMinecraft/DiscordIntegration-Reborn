@@ -4,6 +4,7 @@ import de.erdbeerbaerlp.dcintegration.DiscordIntegrationMod;
 import de.erdbeerbaerlp.dcintegration.common.DiscordIntegration;
 import de.erdbeerbaerlp.dcintegration.common.storage.Configuration;
 import net.fabricmc.api.DedicatedServerModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +26,8 @@ public final class DiscordIntegrationFabric implements DedicatedServerModInitial
         ServerLifecycleEvents.SERVER_STARTING.register(this::serverStarting);
         ServerLifecycleEvents.SERVER_STOPPED.register(DiscordIntegrationMod::serverStopped);
         ServerLifecycleEvents.SERVER_STOPPING.register(DiscordIntegrationMod::serverStopping);
+
+        CommandRegistrationCallback.EVENT.register(DiscordIntegrationMod::registerCommands);
     }
 
     private void serverStarting(net.minecraft.server.MinecraftServer minecraftServer) {

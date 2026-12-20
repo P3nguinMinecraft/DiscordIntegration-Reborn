@@ -10,7 +10,6 @@
     "PlayerManagerMixin",
     "ChatMixin",
     "CommandsMixin",
-    "CommandManagerMixin",
     "MixinMinecraftServer"
   ],
   "injectors": {

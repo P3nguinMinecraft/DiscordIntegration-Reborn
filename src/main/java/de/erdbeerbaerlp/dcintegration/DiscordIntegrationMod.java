@@ -1,5 +1,6 @@
 package de.erdbeerbaerlp.dcintegration;
 
+import com.mojang.brigadier.CommandDispatcher;
 import dcshadow.net.kyori.adventure.text.Component;
 import dcshadow.net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import de.erdbeerbaerlp.dcintegration.api.ArchitecturyDiscordEventHandler;
@@ -23,12 +24,13 @@ import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.entities.channel.middleman.GuildMessageChannel;
 import net.dv8tion.jda.api.utils.messages.MessageCreateBuilder;
 import net.dv8tion.jda.api.utils.messages.MessageCreateData;
+import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
@@ -59,6 +61,10 @@ public final class DiscordIntegrationMod {
         }
     }
 
+    public static void registerCommands(CommandDispatcher dispatcher, CommandBuildContext buildContext, Commands.CommandSelection selection) {
+        new McCommandDiscord(dispatcher);
+    }
+
     public static void serverStarting(MinecraftServer minecraftServer) {
         server = minecraftServer;
         DiscordIntegration.INSTANCE = new DiscordIntegration(new ServerInterface());
@@ -87,7 +93,6 @@ public final class DiscordIntegrationMod {
             }
         } catch (InterruptedException | NullPointerException ignored) {
         }
-        new McCommandDiscord(minecraftServer.getCommands().getDispatcher());
     }
 
     public static void serverStarted(MinecraftServer minecraftServer) {

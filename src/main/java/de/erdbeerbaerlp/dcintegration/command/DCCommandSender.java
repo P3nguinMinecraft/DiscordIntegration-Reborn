@@ -90,16 +90,8 @@ public class DCCommandSender implements CommandSource {
         return true;
     }
 
-    public CommandSourceStack createCommandSourceStack() {
-        return new CommandSourceStack(
-                this,
-                Vec3.ZERO,
-                Vec2.ZERO,
-                DiscordIntegrationMod.server.findRespawnDimension(),
-                LevelBasedPermissionSet.OWNER,
-                this.name,
-                DiscordIntegrationMod.server
-        );
+    public CommandSourceStack createCommandSourceStack(MinecraftServer server) {
+        return server.createCommandSourceStack().withSource(this);
     }
 
     @Override
